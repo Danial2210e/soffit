@@ -1,0 +1,1 @@
+export default function Loading() { return <div role="status" aria-label="Loading" className="grid min-h-svh place-items-center bg-dusk-950"><div className="h-[2px] w-48 origin-left animate-[lamp_1.2s_ease-in-out_infinite_alternate] bg-lamp shadow-[0_6px_40px_8px_rgb(255_180_94/0.6)]" /></div>; }
