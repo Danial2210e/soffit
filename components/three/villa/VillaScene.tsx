@@ -80,7 +80,7 @@ const LAMPS: [number, number, number, number, number][] = [
   [-8.5, 1.3, 3.7, 11, 11], [-1.5, 1.3, 3.8, 10, 11], [9.5, 1.3, 1.2, 11, 11],
 ];
 
-export default function VillaScene({ low = false, onReady, still = false }: { low?: boolean; onReady?: () => void; still?: boolean }) {
+export default function VillaScene({ low = false, onReady, onWarm, still = false }: { low?: boolean; onReady?: () => void; onWarm?: () => void; still?: boolean }) {
   const { gl, scene, camera, size } = useThree();
   const { m, plants, sway, washMat } = useVillaMaterials();
   const parts = useMemo(() => buildVilla(), []);
@@ -128,6 +128,26 @@ export default function VillaScene({ low = false, onReady, still = false }: { lo
     scene.fog = new THREE.FogExp2("#000", 0.0062);
     return () => { env.rt?.dispose(); env.pmrem.dispose(); scene.environment = null; };
   }, [gl, scene, env]);
+
+  // Build every shader off the main thread first. Two variants: into a texture (pool mirror, effects) and onto the canvas.
+  useEffect(() => {
+    let off = false;
+    const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+    const build = (rt: THREE.WebGLRenderTarget | null) => {
+      gl.setRenderTarget(rt); const done = gl.compileAsync(scene, camera); gl.setRenderTarget(null); return done;
+    };
+    const warm = async () => {
+      if (!scene.environment) {
+        const tm = gl.toneMapping; gl.toneMapping = THREE.NoToneMapping;
+        env.rt = env.pmrem.fromScene(env.s, 0.03, 0.1, 100); gl.toneMapping = tm;
+        scene.environment = env.rt.texture;
+      }
+      await build(target); if (low && !off) await build(null);
+    };
+    const limit = new Promise((r) => setTimeout(r, 8000)); // never leave the still up for good
+    Promise.race([warm(), limit]).catch(() => {}).then(() => { if (!off) onWarm?.(); });
+    return () => { off = true; target.dispose(); };
+  }, [gl, scene, camera, env, low, onWarm]);
 
   const cam = useMemo(() => ({ p: V(0, 0, 0), l: V(0, 0, 0), px: 0, py: 0, frames: 0 }), []);
 
