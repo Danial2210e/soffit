@@ -1,7 +1,35 @@
-# Soffit
+# Soffit – 3D Real Estate Website
 
-A seven-page real estate site with a real-time 3D villa, 3D building models and 3D floor plans.
-Next.js 16, React 19, TypeScript, Tailwind 4, React Three Fiber, GSAP, Framer Motion.
+Soffit is a seven-page website for a fictional luxury real estate agency. Visitors can explore a real-time 3D villa, 3D building models and 3D floor plans in the browser. I made it as a portfolio project.
+
+**Live demo:** https://soffit-lovat.vercel.app
+
+## Features
+
+- 3D villa that changes between noon, golden hour, blue hour and night
+- 3D building models for new developments
+- Floor plans in 2D and 3D
+- Home search with filters for place, type and budget
+- Saved homes, photo gallery and maps
+- Tools for buyers, renters and investors, including a calculator
+- Inquiry form that can save to Supabase
+- Lighter 3D or still images for phones and slower devices
+
+## Technologies
+
+- Next.js 16, React 19 and TypeScript
+- Tailwind CSS 4
+- Three.js with React Three Fiber
+- GSAP and Framer Motion for animation
+- MapLibre for maps
+- Supabase for inquiries (optional)
+- Vercel for hosting
+
+Built with AI-assisted development using Claude.
+
+## Demo Content
+
+The agency, homes, prices, team, testimonials and company figures are all fictional. Photos come from Unsplash.
 
 ## Run it
 
@@ -36,3 +64,7 @@ bodies of the `get…` functions; pages stay as they are.
 
 `lib/device.ts` picks a tier: full effects, a lighter scene for phones, or rendered stills (`public/renders`) when there is
 no WebGL, the visitor saves data, or prefers reduced motion. Scenes load when near the viewport and stop when they leave.
+
+## Author
+
+**Danial Ahmed** – [GitHub](https://github.com/Danial2210e) | [LinkedIn](https://www.linkedin.com/in/danial-ahmed-a9b1852a9/)
